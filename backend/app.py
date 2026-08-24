@@ -17,7 +17,11 @@ from reportlab.platypus import (
 )
 from reportlab.lib.enums import TA_LEFT, TA_CENTER
 
-app = Flask(__name__, static_folder="static", static_url_path="")
+FRONTEND_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend"))
+if not os.path.exists(FRONTEND_DIR):
+    FRONTEND_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "frontend"))
+
+app = Flask(__name__)
 CORS(app)
 UPLOAD_FOLDER = tempfile.gettempdir()
 ALLOWED_EXTENSIONS = {"pdf", "docx", "txt", "md"}
@@ -401,9 +405,21 @@ def generate_docx(data: dict) -> bytes:
 # ─── ROUTES ──────────────────────────────────────────
 @app.route("/")
 def index():
-    return send_from_directory("static", "index.html")
+    if FRONTEND_DIR and os.path.exists(os.path.join(FRONTEND_DIR, "index.html")):
+        return send_from_directory(FRONTEND_DIR, "index.html")
+    return jsonify({
+        "status": "healthy",
+        "service": "ResumeAI Backend API",
+        "endpoints": ["/analyze", "/download", "/health"]
+    })
+
+@app.route("/health")
+@app.route("/api/health")
+def health():
+    return jsonify({"status": "healthy", "service": "ResumeAI Backend API"})
 
 @app.route("/analyze", methods=["POST"])
+@app.route("/api/analyze", methods=["POST"])
 def analyze():
     if "resume" not in request.files:
         return jsonify({"error": "No resume file provided"}), 400
@@ -446,6 +462,7 @@ def analyze():
         except: pass
 
 @app.route("/download", methods=["POST"])
+@app.route("/api/download", methods=["POST"])
 def download():
     data     = request.json or {}
     fmt      = data.pop("format","pdf").lower()
@@ -470,6 +487,12 @@ def download():
             )
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+@app.route("/<path:filename>")
+def serve_static(filename):
+    if FRONTEND_DIR and os.path.exists(os.path.join(FRONTEND_DIR, filename)):
+        return send_from_directory(FRONTEND_DIR, filename)
+    return jsonify({"error": f"File '{filename}' not found"}), 404
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

@@ -4,6 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11+-blue?style=flat-square&logo=python)
 ![Flask](https://img.shields.io/badge/Flask-3.0-black?style=flat-square&logo=flask)
+![Vercel](https://img.shields.io/badge/Vercel-Deployable-black?style=flat-square&logo=vercel)
 ![ReportLab](https://img.shields.io/badge/ReportLab-4.x-red?style=flat-square)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.5-orange?style=flat-square&logo=scikit-learn)
 
@@ -20,43 +21,76 @@
 | 📄 **PDF Export** | 4 templates: Modern, Executive, Creative, Minimal |
 | 📝 **DOCX Export** | Clean Word document output |
 | 📂 **Multi-format Input** | Accepts PDF, DOCX, TXT, and Markdown resumes |
+| ⚡ **Vercel Ready** | Cleanly separated `frontend/` and `backend/` for instant cloud deployment |
 
 ---
 
-## 🚀 Quick Start
+## 📁 Project Structure
+
+```
+resume-analyzer/
+├── frontend/                   # Static Frontend (HTML5, CSS3, Vanilla JS)
+│   ├── index.html              # Single-page UI (Analyze, Templates, Editor, About)
+│   ├── style.css               # Premium dark glassmorphism design system
+│   ├── app.js                  # Frontend logic & dynamic API connection
+│   └── vercel.json             # Vercel configuration for standalone frontend
+├── backend/                    # Python Flask Backend
+│   ├── app.py                  # API endpoints (/analyze, /download, /health)
+│   ├── requirements.txt        # Backend dependencies
+│   ├── pyproject.toml          # uv configuration
+│   ├── uv.lock                 # Locked dependencies
+│   ├── test_analyzer.py        # Automated test suite
+│   ├── check_fonts.py          # Font check utility
+│   ├── mock_resume.txt         # Sample resume for testing
+│   ├── get_output.py           # CLI test script
+│   └── start.ps1               # Backend start script
+├── api/                        # Vercel Python Serverless Entrypoint
+│   └── index.py                # WSGI bridge exposing app to Vercel
+├── vercel.json                 # Monorepo Vercel configuration
+├── start.ps1                   # Quick-start script for Windows
+├── requirements.txt            # Root dependencies for cloud builders
+├── pyproject.toml              # Root uv configuration
+└── uv.lock                     # Root lockfile
+```
+
+---
+
+## 🚀 Quick Start (Local Development)
 
 ### Prerequisites
 - [Python 3.11+](https://www.python.org/downloads/)
 - [uv](https://docs.astral.sh/uv/) (fast Python package manager)
 
 ```bash
-# Install uv if you don't have it
+# Install uv if needed
 pip install uv
 ```
 
-### Run Locally
+### 1. Run Everything Locally
 
 ```powershell
-# 1. Navigate to the project folder
-cd "c:\Users\cheru\OneDrive - Sree Vidyanikethan Educational Trust\Desktop\ANTI GRAVITY\resume-analyzer"
+# 1. Navigate to the backend directory
+cd "backend"
 
 # 2. Install dependencies
 uv sync
 
-# 3. Start the application (Frontend + Backend)
+# 3. Start the application (Backend + Frontend)
 uv run app.py
 ```
 
 Open **http://127.0.0.1:5000** in your browser.
 
-> **Windows shortcut:** Run `.\start.ps1`
+> **Windows shortcut:** From the root folder, run `.\start.ps1`
 
 ---
 
 ## 🧪 Running Tests
 
-```bash
-# Start the server first, then in another terminal:
+With the server running at `http://127.0.0.1:5000`, run in another terminal:
+
+```powershell
+cd backend
 uv run test_analyzer.py
 ```
 
@@ -66,47 +100,46 @@ Tests cover:
 
 ---
 
-## 📁 Project Structure
+## ☁️ Deployment Guide (Vercel & Cloud)
 
-```
-resume-analyzer/
-├── app.py              # Flask backend — all routes + analysis logic
-├── main.py             # Entrypoint wrapper
-├── static/
-│   ├── index.html      # Single-page frontend (4 tabs)
-│   ├── style.css       # Premium dark UI styles
-│   └── app.js          # Full frontend logic
-├── test_analyzer.py    # E2E API tests
-├── check_fonts.py      # ReportLab font diagnostic
-├── start.ps1           # Windows quick-start script
-├── requirements.txt    # Core dependencies
-├── pyproject.toml      # uv project config
-└── uv.lock             # Locked dependency versions
-```
+### Option A: 1-Click Monorepo Deployment on Vercel
+This repository is pre-configured with [`vercel.json`](./vercel.json) and [`api/index.py`](./api/index.py).
+
+1. Push your repository to GitHub.
+2. Go to [Vercel Dashboard](https://vercel.com/new) and **Import** your repository.
+3. Keep default settings and click **Deploy**.
+4. Vercel will automatically build the static frontend and Python serverless function!
+
+---
+
+### Option B: Separate Frontend (Vercel) + Backend (Render / Railway / Fly.io)
+
+#### Step 1: Deploy Backend
+Deploy the `backend/` folder on [Render](https://render.com), [Railway](https://railway.app), or [Fly.io]:
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `gunicorn app:app` (or `python app.py`)
+- Note your live backend URL (e.g. `https://resume-backend.onrender.com`).
+
+#### Step 2: Deploy Frontend on Vercel
+1. In Vercel, import your repository.
+2. Set **Root Directory** to `frontend`.
+3. In `frontend/app.js` (or via Vercel rewrites in `frontend/vercel.json`), specify your backend URL:
+   ```javascript
+   window.API_BASE = "https://resume-backend.onrender.com";
+   ```
+4. Click **Deploy**.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Backend:** Python, Flask, Flask-CORS
-- **NLP/ML:** scikit-learn (TF-IDF, cosine similarity)
-- **PDF Parsing:** pdfminer.six, python-docx
+- **Backend:** Python, Flask, Flask-CORS, Gunicorn / WSGI
+- **NLP / ML:** scikit-learn (TF-IDF, Cosine Similarity)
+- **PDF Extraction:** pdfminer.six, python-docx
 - **PDF Generation:** ReportLab 4.x
 - **DOCX Generation:** python-docx
-- **Frontend:** Vanilla HTML + CSS + JavaScript (no frameworks)
-
----
-
-## 📸 Screenshots
-
-### Analyze Tab
-Upload a resume (PDF/DOCX/TXT/MD), get instant ATS score, skill breakdown, and AI tips.
-
-### Templates Tab
-4 professional resume templates — Modern, Executive, Creative, Minimal.
-
-### Editor Tab
-Live-preview resume editor with real-time rendering and one-click PDF/DOCX download.
+- **Frontend:** Vanilla HTML5 + CSS3 + JavaScript (zero frameworks, lightning-fast)
+- **Hosting:** Vercel / Render / Railway
 
 ---
 

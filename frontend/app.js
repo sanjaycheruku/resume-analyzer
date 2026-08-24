@@ -4,7 +4,16 @@
    Templates, Editor, Download
 ══════════════════════════════════════════ */
 
-/* ─── State ─────────────────────────── */
+/* ─── Config & State ─────────────────── */
+const API_BASE = (typeof window !== "undefined" && window.API_BASE)
+  ? window.API_BASE
+  : (
+      window.location.protocol === "file:" ||
+      ["5500", "3000", "8080", "5173", "8000"].includes(window.location.port)
+        ? "http://127.0.0.1:5000"
+        : ""
+    );
+
 const state = {
   file:           null,
   results:        null,
@@ -95,7 +104,7 @@ async function runAnalysis() {
   formData.append("job_description", $("job-desc").value);
 
   try {
-    const res = await fetch("/analyze", { method:"POST", body: formData });
+    const res = await fetch(`${API_BASE}/analyze`, { method:"POST", body: formData });
 
     // Safely parse — server may return HTML on unexpected errors
     let data;
@@ -531,7 +540,7 @@ async function downloadResume(format) {
 
   try {
     const payload = { ...data, format, template: state.activeTemplate };
-    const res = await fetch("/download", {
+    const res = await fetch(`${API_BASE}/download`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),

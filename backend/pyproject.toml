@@ -1,0 +1,19 @@
+[project]
+name = "resume-analyzer"
+version = "0.1.0"
+description = "ResumeAI — Smart ATS Analyzer & Resume Builder Backend"
+requires-python = ">=3.11"
+dependencies = [
+    "flask>=3.0.0",
+    "flask-cors>=4.0.0",
+    "numpy>=1.26.0",
+    "pdfminer-six>=20221105",
+    "python-docx>=1.1.0",
+    "reportlab>=4.0.0",
+    "requests>=2.31.0",
+    "scikit-learn>=1.4.0",
+    "werkzeug>=3.0.0",
+]
+
+[tool.uv]
+link-mode = "copy"
