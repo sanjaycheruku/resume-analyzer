@@ -2,6 +2,10 @@
 
 > AI-powered resume analyzer with ATS scoring, skill extraction, job matching, resume editor, and PDF/DOCX export.
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-resume--analyzer--liard--ten.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://resume-analyzer-liard-ten.vercel.app/)
+
+🌐 **Live URL:** [https://resume-analyzer-liard-ten.vercel.app/](https://resume-analyzer-liard-ten.vercel.app/)
+
 ![Python](https://img.shields.io/badge/Python-3.11+-blue?style=flat-square&logo=python)
 ![Flask](https://img.shields.io/badge/Flask-3.0-black?style=flat-square&logo=flask)
 ![Vercel](https://img.shields.io/badge/Vercel-Deployable-black?style=flat-square&logo=vercel)
