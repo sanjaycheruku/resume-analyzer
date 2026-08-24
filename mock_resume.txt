@@ -1,0 +1,30 @@
+# John Doe
+Software Engineer
+john.doe@example.com | 123-456-7890 | github.com/johndoe | linkedin.com/in/johndoe
+
+## Summary
+Passionate software engineer with 5 years of experience building scalable web applications. Expert in Python, React, and Cloud technologies.
+
+## Experience
+
+### Senior Software Engineer | Tech Solutions Inc.
+*Jan 2020 – Present*
+- Led the development of a microservices-based e-commerce platform using Python and Flask.
+- Improved application performance by 40% by implementing Redis caching.
+- Managed a team of 5 developers and conducted code reviews.
+- Deployed applications to AWS using Docker and Kubernetes.
+
+### Full Stack Developer | WebDev Corp
+*June 2017 – Dec 2019*
+- Built responsive front-end components using React and Tailwind CSS.
+- Developed RESTful APIs using Node.js and Express.
+- Optimized database queries in PostgreSQL, reducing load times by 25%.
+
+## Education
+Bachelor of Science in Computer Science | State University | 2017
+
+## Skills
+- **Languages:** Python, JavaScript, SQL, HTML, CSS
+- **Frameworks:** Flask, React, Node.js, Express
+- **Tools:** AWS, Docker, Kubernetes, Redis, Git, Jira
+- **Databases:** PostgreSQL, MySQL, Redis

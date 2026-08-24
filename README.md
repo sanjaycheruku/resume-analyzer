@@ -36,15 +36,14 @@ pip install uv
 
 ### Run Locally
 
-```bash
-# Clone the repo
-git clone https://github.com/sanjaycheruku/resume-analyzer.git
-cd resume-analyzer
+```powershell
+# 1. Navigate to the project folder
+cd "c:\Users\cheru\OneDrive - Sree Vidyanikethan Educational Trust\Desktop\ANTI GRAVITY\resume-analyzer"
 
-# Install dependencies
+# 2. Install dependencies
 uv sync
 
-# Start the server
+# 3. Start the application (Frontend + Backend)
 uv run app.py
 ```
 
